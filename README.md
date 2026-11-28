@@ -26,11 +26,25 @@ in this service's tenant file, `systems/tenants/svc-ledger.yaml`
 only GitHub users and teams. A GitHub team per tenant team would be a second
 place ownership is recorded, and a team move would have to edit it too.
 
-Nothing is enforced either way yet. Every repo in this org requires zero
-approvals, because GitHub does not let a pull request's author approve it and
-one person authors every pull request here
+Nothing is enforced either way. This repo's ruleset requires no approval
+(read on 2026-11-28), because GitHub does not let a pull request's author
+approve it and one person authors every pull request here
 ([M1 log, surprise 2](https://github.com/platform-factory/platform-factory-concept/blob/main/docs/build-log/m1-spine.md)).
-How a team's own approval gets enforced is M3's question (claim C-09).
+
+M3 closed on 2026-11-03 and did not change that. Its approval claim, C-09
+([glossary](https://github.com/platform-factory/platform-factory-concept/blob/main/docs/GLOSSARY.md)),
+was about security's review of a route moved into `edge-config`'s
+`external/` folder, not about a team approving its own repo. Every path
+into that folder that went through the ruleset's required-reviewer rule was
+blocked; the one change that reached it went in while the owner lifted that
+rule for ten seconds, which the log records as slipped (not scored). C-09 was
+graded ADJUSTED, its ceiling, because the rule moved from
+CODEOWNERS into a ruleset's required reviewer (ADR-0021 §10). One person is
+the author and the only member of `security`, so the run shows that GitHub
+enforces a path-scoped rule, not that duties are separated
+([M3 build log](https://github.com/platform-factory/platform-factory-concept/blob/main/docs/build-log/m3-approval-boundary.md),
+"Claims graded"). None of M3's claims tested how a team's own approval of a
+service repo gets enforced.
 
 Part of the Platform Factory reference implementation; the design seed lives
 at https://github.com/platform-factory/platform-factory-concept.
