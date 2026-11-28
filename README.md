@@ -35,9 +35,10 @@ M3 closed on 2026-11-03 and did not change that. Its approval claim, C-09
 ([glossary](https://github.com/platform-factory/platform-factory-concept/blob/main/docs/GLOSSARY.md)),
 was about security's review of a route moved into `edge-config`'s
 `external/` folder, not about a team approving its own repo. Every path
-into that folder through the rule was blocked; the one change that reached it
-went in while the owner lifted the rule for ten seconds, and is recorded as
-slipped. C-09 was graded ADJUSTED, its ceiling, because the rule moved from
+into that folder that went through the ruleset's required-reviewer rule was
+blocked; the one change that reached it went in while the owner lifted that
+rule for ten seconds, which the log records as slipped (not scored). C-09 was
+graded ADJUSTED, its ceiling, because the rule moved from
 CODEOWNERS into a ruleset's required reviewer (ADR-0021 §10). One person is
 the author and the only member of `security`, so the run shows that GitHub
 enforces a path-scoped rule, not that duties are separated
